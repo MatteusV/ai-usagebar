@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.ai-usagebar"
+          path="/org/gnome/shell/extensions/ai-usagebar/">
+
+    <key name="binary-path" type="s">
+      <default>'ai-usagebar'</default>
+      <summary>Path to the ai-usagebar binary</summary>
+      <description>
+        Either a bare name resolved from PATH (and a few common locations like
+        ~/.local/bin and /usr/local/bin), or an absolute path.
+      </description>
+    </key>
+
+    <key name="format" type="s">
+      <default>'{session_pct}% · {session_reset}'</default>
+      <summary>Bar text format string</summary>
+      <description>
+        Passed verbatim to `ai-usagebar --format`. Uses the same {placeholders}
+        as the Waybar widget. The vendor logo (see show-vendor-icon) indicates
+        the active vendor, so {vendor_short} is omitted by default; re-add it if
+        you prefer the 3-letter code instead of (or alongside) the logo.
+      </description>
+    </key>
+
+    <key name="show-vendor-icon" type="b">
+      <default>true</default>
+      <summary>Show the active vendor's logo in the panel</summary>
+      <description>
+        When true, a per-vendor logo (from the extension's icons/ directory) is
+        shown to the left of the bar text and follows the active vendor while
+        scroll-cycling. Drop your own SVGs into icons/{anthropic,openai,zai,
+        openrouter}.svg to use official brand logos.
+      </description>
+    </key>
+
+    <key name="terminal-command" type="s">
+      <default>''</default>
+      <summary>Terminal command used to open the TUI (empty = autodetect)</summary>
+      <description>
+        When empty, the extension auto-detects an installed terminal
+        (ptyxis, kgx, gnome-terminal, konsole, alacritty, xterm). When set,
+        the string is split into argv and the ai-usagebar-tui binary path is
+        appended — e.g. "gnome-terminal --" or "kgx -e".
+      </description>
+    </key>
+
+    <key name="poll-interval" type="i">
+      <default>300</default>
+      <range min="15" max="3600"/>
+      <summary>Refresh interval in seconds</summary>
+      <description>
+        How often to re-run `ai-usagebar --json`. The default of 300s matches
+        the Waybar guidance: the Anthropic/OpenAI endpoints rate-limit below
+        ~300s, and the binary's own 60s cache absorbs bursts.
+      </description>
+    </key>
+
+    <key name="hide-nerd-icons" type="b">
+      <default>true</default>
+      <summary>Replace Nerd Font glyphs with spaces</summary>
+      <description>
+        The CLI tooltip uses Nerd Font / Material Design icons (Private Use
+        Area codepoints) that render as tofu without a Nerd Font installed.
+        When true, those glyphs are replaced with a single space so the popup
+        stays clean and aligned on a stock system. Disable this if you have a
+        Nerd Font installed for the pixel-perfect bordered box.
+      </description>
+    </key>
+
+  </schema>
+</schemalist>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Simple ring placeholder. Replace with the official OpenAI SVG if wanted. -->
+  <path fill="#d0d0d0" fill-rule="evenodd"
+        d="M8 1.5 A6.5 6.5 0 1 0 8 14.5 A6.5 6.5 0 1 0 8 1.5 Z
+           M8 4.6 A3.4 3.4 0 1 1 8 11.4 A3.4 3.4 0 1 1 8 4.6 Z"/>
+</svg>

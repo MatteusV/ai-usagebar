@@ -1,0 +1,10 @@
+{
+  "uuid": "ai-usagebar@akitaonrails.github.io",
+  "name": "AI Usagebar",
+  "description": "Top-bar indicator for AI plan usage across Anthropic (Claude), OpenAI (Codex), Z.AI (GLM) and OpenRouter. Wraps the `ai-usagebar` CLI and mirrors its Waybar widget on GNOME Shell: bar text + a rich popup (reusing the CLI's Pango tooltip), scroll to cycle vendors, click to open the full TUI.",
+  "shell-version": ["46", "47", "48", "49"],
+  "url": "https://github.com/akitaonrails/ai-usagebar",
+  "settings-schema": "org.gnome.shell.extensions.ai-usagebar",
+  "gettext-domain": "ai-usagebar",
+  "version-name": "0.2.0"
+}
