@@ -9,6 +9,7 @@ This started as a Rust port of [`claudebar`](https://github.com/mryll/claudebar)
 ## Features
 
 - **Per-vendor Waybar modules** with the same JSON shape as claudebar.
+- **GNOME Shell extension** for systems where Waybar can't run (Mutter doesn't implement `wlr-layer-shell`): same top-bar indicator + popup tooltip, driven by the same CLI.
 - **Tabbed TUI** (`ai-usagebar-tui`) with Tab/h/l switching, per-tab refresh, and 60-second auto-refresh. Native ratatui widgets fill the available terminal width and keep the vendor tabs visually consistent.
 - **Scroll-to-cycle on the bar**: wire `on-scroll-up` / `on-scroll-down`, and one bar item cycles through your enabled vendors.
 - **Config-driven primary vendor**: set `[ui] primary` once; the widget shows that vendor by default and the TUI opens on its tab.
@@ -191,6 +192,33 @@ If you'd rather see them all at once:
 ```
 
 > Why 300s? The Anthropic and OpenAI Codex endpoints are undocumented and rate-limit aggressively below ~300s. The cache TTL is 60s so multi-monitor instances coexist, but Waybar's polling interval should stay at 300s.
+
+## GNOME Shell
+
+Waybar can't run on GNOME — Mutter doesn't implement the `wlr-layer-shell` Wayland protocol — so the project ships a **GNOME Shell extension** that does the same job: a top-bar indicator driving `ai-usagebar`, with the active vendor's logo, the rich Pango tooltip in a popup, scroll-to-cycle, and menu actions (refresh / open TUI / preferences). Tested on GNOME Shell 46–49 (Ubuntu Wayland).
+
+After installing the `ai-usagebar` binary (see [Install](#install) above):
+
+```bash
+make gnome-install                                          # symlinks to ~/.local/share/gnome-shell/extensions/
+# log out and back in (Wayland can't reload the shell), then:
+gnome-extensions enable ai-usagebar@akitaonrails.github.io
+gnome-extensions prefs  ai-usagebar@akitaonrails.github.io  # binary path, format, refresh interval, vendor logo
+```
+
+The extension is a **thin front-end over the CLI** — it runs `ai-usagebar --json`, reads the active vendor from the JSON `vendor` field, and drops the rendered text + tooltip into the panel. All four vendors, the pacing math, OAuth refresh, and caching behave identically to the Waybar widget; scroll-cycle, format placeholders, and `[ui] primary` all carry over. The vendor logo to the left of the bar text follows scroll-cycle automatically.
+
+If the binary isn't on `PATH`, point the **Binary path** setting at it (e.g. `~/.local/bin/ai-usagebar`). The extension also checks `~/.local/bin`, `/usr/local/bin`, and `/usr/bin` by default.
+
+To iterate on the extension without logging out (Wayland can't reload the running shell), test in a nested session:
+
+```bash
+dbus-run-session -- gnome-shell --nested --wayland
+# then in that session:
+gnome-extensions enable ai-usagebar@akitaonrails.github.io
+```
+
+Run the extension's own unit tests with `make gnome-test` (requires `gjs`). Uninstall with `make gnome-uninstall`. Full settings reference and notes on swapping in your own vendor logos: [`packaging/gnome-extension/README.md`](packaging/gnome-extension/README.md).
 
 ## Hyprland: float the TUI window
 
